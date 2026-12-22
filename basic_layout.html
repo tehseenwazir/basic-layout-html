@@ -1,71 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tehseen Wazir | Front-End Web Developer</title>
+  <meta name="description" content="Portfolio of Tehseen Wazir, a front-end web developer from Gilgit-Baltistan building responsive websites with HTML, CSS and Bootstrap.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <style>
+    :root {
+      --bg: #080c12;
+      --surface: #0f1620;
+      --surface-2: #151e2b;
+      --line: #223046;
+      --text: #e8edf4;
+      --muted: #93a1b5;
+      --accent: #22d3ee;
+      --accent-2: #3b82f6;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    h1, h2, h3, h4, h5, .brand { font-family: 'Sora', sans-serif; letter-spacing: -0.02em; }
+    p { color: var(--muted); max-width: 65ch; }
+    section { padding: 96px 0; }
+    .accent { color: var(--accent); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    /* Navbar */
+    .site-nav { background: rgba(8, 12, 18, .85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .brand { color: var(--text); font-weight: 700; display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-mark {
+      width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+      border: 2px solid var(--accent);
+    }
+    .site-nav .nav-link { color: var(--muted); font-weight: 500; padding: 8px 16px !important; }
+    .site-nav .nav-link:hover { color: var(--accent); }
+    .navbar-toggler { border-color: var(--line); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* Buttons */
+    .btn-main {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04121a; font-weight: 600; border: 0; border-radius: 12px; padding: 14px 28px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-main:hover { color: #04121a; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(34, 211, 238, .25); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); border-radius: 12px; padding: 14px 28px; font-weight: 600; }
+    .btn-ghost:hover { border-color: #25d366; color: #25d366; }
+
+    /* Hero */
+    .hero { min-height: calc(100vh - 70px); display: flex; align-items: center; padding: 64px 0;
+      background: radial-gradient(60% 60% at 80% 30%, rgba(34, 211, 238, .12), transparent 70%); }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; }
+    .hero .lead-text { font-size: 1.15rem; margin: 20px 0 32px; }
+    .availability { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--line);
+      border-radius: 999px; color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
+    .availability i { color: #22c55e; font-size: .6rem; }
+    .portrait { position: relative; max-width: 420px; margin: 0 auto; }
+    .portrait::before { content: ""; position: absolute; inset: 12% -4% -4% 12%; border: 2px solid var(--accent); border-radius: 24px; opacity: .5; }
+    .portrait img { position: relative; width: 100%; border-radius: 24px; background: var(--surface); }
+
+    /* Section headings */
+    .section-title { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 700; margin-bottom: 12px; }
+
+    /* Services */
+    .service { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 32px; height: 100%; }
+    .service .icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 12px;
+      background: rgba(34, 211, 238, .1); color: var(--accent); font-size: 1.3rem; margin-bottom: 20px; }
+    .service h3 { font-size: 1.15rem; font-weight: 600; }
+    .service p { margin: 0; font-size: .95rem; }
+
+    /* About */
+    .timeline { list-style: none; padding: 0; margin: 24px 0 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 22px 28px; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline strong { display: block; color: var(--text); font-weight: 600; }
+    .timeline span { color: var(--muted); font-size: .95rem; }
+    .skill { margin-bottom: 22px; }
+    .skill .top { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 8px; }
+    .skill .top small { color: var(--muted); }
+    .progress { height: 8px; background: var(--surface-2); border-radius: 99px; }
+    .progress-bar { background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 99px; }
+
+    /* Stats */
+    .stats { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 40px 24px; }
+    .stat strong { display: block; font-family: 'Sora', sans-serif; font-size: 2.5rem; color: var(--accent); line-height: 1.1; }
+    .stat span { color: var(--muted); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 72px 0 24px; background: var(--surface); }
+    footer h4 { font-size: 1.1rem; margin-bottom: 16px; }
+    .social a { width: 42px; height: 42px; display: inline-grid; place-items: center; border: 1px solid var(--line);
+      border-radius: 50%; color: var(--text); margin-right: 8px; text-decoration: none; transition: .2s; }
+    .social a:hover { border-color: var(--accent); color: var(--accent); }
+    .table-skills { --bs-table-bg: transparent; --bs-table-color: var(--muted); --bs-table-border-color: var(--line); margin: 0; }
+    .table-skills th { color: var(--text); font-weight: 600; }
+    .form-control { background: var(--bg); border: 1px solid var(--line); color: var(--text); padding: 12px 16px; border-radius: 10px; }
+    .form-control:focus { background: var(--bg); color: var(--text); border-color: var(--accent); box-shadow: none; }
+    .form-control::placeholder { color: #5f6f86; }
+    #formMsg { min-height: 24px; color: var(--accent); margin-top: 12px; font-size: .95rem; }
+    .copyright { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 767px) { section { padding: 64px 0; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
 </head>
+
 <body>
-    
-    <table border ="1" width="100%"  cellspacing="0" cellpadding="10px" height="10px">
-        <tbody>
-            <tr>
-                <td>
-                  <img src="assets/image/logo.png" alt="loading..." width="50px"> 
-                    <strong style="color:yellowgreen;">BASIC HTML Web</strong>
-                    
-                </td>
-                <td>
-                    <a href="class 4rd.html" >Class 4</a>
-                </td>
-                <td>   <a href="class hw4.html" >Class 4 HW</a></td>
-                <td>   <a href="class5 input.html" >Class 5 Input</a></td>
-                <!-- <td>   <a href="class 4rd.html" >Class 4</a></td> -->
-            </tr>
-            <tr>
-                <td colspan="4">
-                    <img src="assets/image/banner.jpeg" alt="Banner" width="100%" height="500px" >
-                </td>
-            </tr>
-            <tr>
-                <td colspan="4">
-                    <center>
-                        <h1>About Our Website</h1>
-                    </center>
-                </td>
-            </tr>
-            <tr>
-                
-                <td colspan="4">
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia tenetur beatae totam magnam rerum at ut inventore ea architecto blanditiis culpa cupiditate labore corporis, voluptate iste corrupti sapiente quis. Autem.
-                    </p>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="4">
-                    <label for="desp">Description</label>
-                    <textarea  name="desp" id="desp" rows="10" cols="100" placeholder="Eenter Description....">
-                        
-                    </textarea>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-md site-nav sticky-top">
+    <div class="container">
+      <a class="brand" href="#home" aria-label="Tehseen Wazir, home">
+        <img src="./asset/image/Crowned Tehseen Wazir Neon Emblem.png" alt="Tehseen Wazir logo" class="logo-mark">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="nav">
+        <ul class="navbar-nav align-items-md-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item ms-md-2"><a class="btn btn-main py-2 px-4" href="tel:+923554202583">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <div class="availability"><i class="fa-solid fa-circle"></i> Available for new projects</div>
+            <h1>Hi, I'm Tehseen Wazir.<br>I build <span class="accent">fast, responsive</span> websites.</h1>
+            <p class="lead-text">Front-end developer from Gilgit-Baltistan. I turn designs into clean, modern pages using HTML, CSS and Bootstrap that look sharp on every screen.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="tel:+923554202583" class="btn btn-main"><i class="fa-solid fa-phone me-2"></i>Call me</a>
+              <a href="https://wa.me/923408508997" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-whatsapp me-2"></i>Message on WhatsApp</a>
+            </div>
+          </div>
+          <div class="col-lg-5 order-1 order-lg-2">
+            <div class="portrait"><img src="./asset/image/tehseen.png" alt="Portrait of Tehseen Wazir"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">What I can do for you</h2>
+        <p class="mb-5">From the first layout to a finished, working website, here are the areas I cover.</p>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <article class="service">
+              <div class="icon"><i class="fa-solid fa-code"></i></div>
+              <h3>Front-end development</h3>
+              <p>Responsive websites built with HTML, CSS and JavaScript.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="service">
+              <div class="icon"><i class="fa-solid fa-server"></i></div>
+              <h3>Back-end basics</h3>
+              <p>Understanding how servers, databases and site logic work together.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="service">
+              <div class="icon"><i class="fa-solid fa-pen-ruler"></i></div>
+              <h3>UI/UX design</h3>
+              <p>Clear, attractive layouts designed in Figma before any code is written.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="service">
+              <div class="icon"><i class="fa-solid fa-list-check"></i></div>
+              <h3>Project management</h3>
+              <p>Planning and organizing tasks so your project is delivered on time.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <h2 class="section-title">About me</h2>
+            <p>I'm a passionate developer focused on creating clean, immersive digital experiences. I'm always learning and improving my skills.</p>
+            <ul class="timeline">
+              <li><strong>Matriculation</strong><span>Baltistan Public School &amp; College</span></li>
+              <li><strong>Intermediate</strong><span>Mid-City College, Skardu</span></li>
+              <li><strong>Computer science</strong><span>Basic computer knowledge</span></li>
+              <li><strong>Web development</strong><span>Front-end: HTML, CSS, Bootstrap, VS Code</span></li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="section-title">Skills</h2>
+            <div class="mt-4">
+              <div class="skill"><div class="top"><span>Figma</span><small>90%</small></div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+              <div class="skill"><div class="top"><span>HTML</span><small>95%</small></div><div class="progress"><div class="progress-bar" style="width:95%"></div></div></div>
+              <div class="skill"><div class="top"><span>CSS</span><small>90%</small></div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+              <div class="skill"><div class="top"><span>Bootstrap</span><small>75%</small></div><div class="progress"><div class="progress-bar" style="width:75%"></div></div></div>
+              <div class="skill"><div class="top"><span>JavaScript</span><small>5% (learning)</small></div><div class="progress"><div class="progress-bar" style="width:5%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="pt-0">
+      <div class="container">
+        <div class="stats">
+          <div class="row text-center g-4">
+            <div class="col-6 col-md-3 stat"><strong>2+</strong><span>Years of experience</span></div>
+            <div class="col-6 col-md-3 stat"><strong>3+</strong><span>Projects completed</span></div>
+            <div class="col-6 col-md-3 stat"><strong>12+</strong><span>Happy clients</span></div>
+            <div class="col-6 col-md-3 stat"><strong>5+</strong><span>Awards won</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="brand fs-4 mb-3">T<span class="accent">W</span></div>
+          <p>I create beautiful, modern and responsive websites using HTML, CSS and Bootstrap.</p>
+          <h4 class="mt-4">Address</h4>
+          <p><i class="fa-solid fa-location-dot accent me-2"></i>Gilgit-Baltistan, Pakistan</p>
+          <div class="social mt-3">
+            <a href="https://wa.me/923408508997" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <h4>Expertise</h4>
+          <div class="table-responsive">
+            <table class="table table-skills">
+              <thead><tr><th>#</th><th>Category</th><th>Focus</th></tr></thead>
+              <tbody>
+                <tr><th>1</th><td>Web development</td><td>Website design</td></tr>
+                <tr><th>2</th><td>HTML &amp; CSS</td><td>Web structure</td></tr>
+                <tr><th>3</th><td>Bootstrap</td><td>Responsive design</td></tr>
+                <tr><th>4</th><td>Front-end</td><td>Front-end coding</td></tr>
+                <tr><th>5</th><td>Programming</td><td>C++</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <h4>Newsletter</h4>
+          <p>Get my latest projects and web development tips.</p>
+          <form id="newsletter" class="mt-3">
+            <input type="text" class="form-control mb-3" placeholder="Your name" aria-label="Your name" required>
+            <input type="email" class="form-control mb-3" placeholder="Your email address" aria-label="Your email address" required>
+            <button type="submit" class="btn btn-main w-100">Subscribe</button>
+            <div id="formMsg" role="status"></div>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">&copy; <span id="year"></span> Tehseen Wazir. Thank you for visiting my portfolio.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('newsletter').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('formMsg').textContent = 'Thanks for subscribing!';
+      this.reset();
+    });
+  </script>
 </body>
 </html>
